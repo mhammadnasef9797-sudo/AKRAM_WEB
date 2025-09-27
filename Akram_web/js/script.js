@@ -1,4 +1,4 @@
-/* ========== تحديث الساعة ========== */
+/* تحديث الساعة */
 function updateClock() {
   const clock = document.getElementById("desktop-clock-display");
   if (!clock) return;
@@ -9,73 +9,51 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-/* ========== عرض حديث عشوائي ========== */
+/* أحاديث عشوائية */
 const hadiths = [
   { text: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", source: "البخاري ومسلم" },
   { text: "الدِّينُ النَّصِيحَةُ", source: "مسلم" },
   { text: "الطُّهُورُ شَطْرُ الإِيمَانِ", source: "مسلم" }
 ];
-
 function displayRandomHadith(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
   const random = hadiths[Math.floor(Math.random() * hadiths.length)];
-  container.innerHTML = `
-    <p class="hadith-text">${random.text}</p>
-    <p class="hadith-source">${random.source}</p>
-  `;
+  container.innerHTML = `<p class="hadith-text">${random.text}</p><p class="hadith-source">${random.source}</p>`;
 }
 displayRandomHadith("hadith-display-start");
 
-/* ========== إدارة النوافذ (Modals) ========== */
-function openModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) modal.classList.add("visible");
-}
-function closeModal(id) {
-  const modal = document.getElementById(id);
-  if (modal) modal.classList.remove("visible");
-}
-document.addEventListener("click", (e) => {
-  if (e.target.matches("[data-action='open-modal']")) {
-    openModal(e.target.dataset.modalId);
-  }
-  if (e.target.classList.contains("modal-close-btn")) {
-    e.target.closest(".simple-modal").classList.remove("visible");
-  }
-});
-
-/* ========== الأسئلة (Quiz) ========== */
+/* بنك الأسئلة */
 let questions = [
-  { type: "true-false", text: "صحيح أن البخاري صاحب كتاب الصحيح؟", correct: true },
+  { type: "true-false", text: "البخاري صاحب كتاب الصحيح؟", correct: true },
   { type: "multiple-choice", text: "من هو إمام دار الهجرة؟", options: ["أبو حنيفة", "مالك", "الشافعي"], correct: 1 },
+  { type: "true-false", text: "الحديث الضعيف يُحتج به في العقيدة؟", correct: false }
 ];
-let currentIndex = 0;
-let score = 0;
 
+let currentIndex = 0, score = 0;
+
+/* عرض السؤال */
 function renderQuestion() {
   const container = document.getElementById("quiz-container");
   if (!container) return;
 
-  if (currentIndex >= questions.length) {
-    showFinalScore();
-    return;
-  }
+  // إذا خلصت الأسئلة
+  if (currentIndex >= questions.length) { showFinalScore(); return; }
 
   const q = questions[currentIndex];
-  let html = `<div class="question-card">`;
-  html += `<div class="question-number">${currentIndex + 1}</div>`;
-  html += `<div class="question-text">${q.text}</div>`;
+  let html = `<div class="question-card">
+                <div class="question-number">س ${currentIndex + 1}</div>
+                <div class="question-text">${q.text}</div>`;
 
   if (q.type === "true-false") {
     html += `
       <div class="card-actions">
-        <button class="action-btn" onclick="checkAnswer(true)">صح</button>
-        <button class="action-btn" onclick="checkAnswer(false)">خطأ</button>
+        <button class="action-btn" onclick="checkAnswer(true)">✔️ صح</button>
+        <button class="action-btn" onclick="checkAnswer(false)">❌ خطأ</button>
       </div>`;
   } else if (q.type === "multiple-choice") {
     html += `<div class="mc-options-grid">`;
-    q.options.forEach((opt, i) => {
+    q.options.forEach((opt,i)=>{
       html += `<button class="action-btn" onclick="checkAnswer(${i})">${opt}</button>`;
     });
     html += `</div>`;
@@ -85,6 +63,7 @@ function renderQuestion() {
   container.innerHTML = html;
 }
 
+/* فحص الإجابة */
 function checkAnswer(ans) {
   const q = questions[currentIndex];
   let correct = false;
@@ -94,79 +73,49 @@ function checkAnswer(ans) {
 
   if (correct) {
     score++;
-    notify("إجابة صحيحة ✔️", "success");
+    notify("✔️ إجابة صحيحة","success");
   } else {
-    notify("إجابة خاطئة ❌", "error");
+    notify("❌ إجابة خاطئة","error");
   }
 
   currentIndex++;
-  renderQuestion();
+  setTimeout(renderQuestion, 600); // يعرض السؤال التالي بعد نصف ثانية
 }
 
-/* ========== النتيجة النهائية ========== */
+/* عرض النتيجة النهائية */
 function showFinalScore() {
-  const container = document.getElementById("quiz-container");
-  container.innerHTML = `
+  document.getElementById("quiz-container").innerHTML = `
     <div class="hadith-display">
-      <i class="fa-solid fa-award"></i>
-      <h2>أحسنت!</h2>
-      <p>نتيجتك: ${score} من ${questions.length}</p>
-      <button class="action-btn" onclick="restartQuiz()">إعادة المحاولة</button>
-    </div>
-  `;
-  displayRandomHadith("quiz-container");
-}
-function restartQuiz() {
-  currentIndex = 0;
-  score = 0;
-  renderQuestion();
+      <h2>النتيجة النهائية</h2>
+      <p>حصلت على <strong>${score}</strong> من <strong>${questions.length}</strong></p>
+      <button class="action-btn" onclick="restartQuiz()">🔄 إعادة المحاولة</button>
+    </div>`;
 }
 
-/* ========== LocalStorage ========== */
-function saveState() {
-  localStorage.setItem("quizState", JSON.stringify({ currentIndex, score }));
-}
-function loadState() {
-  const saved = localStorage.getItem("quizState");
-  if (saved) {
-    const state = JSON.parse(saved);
-    currentIndex = state.currentIndex;
-    score = state.score;
-  }
-}
-window.addEventListener("beforeunload", saveState);
-loadState();
+/* إعادة */
+function restartQuiz(){ currentIndex=0; score=0; renderQuestion(); }
 
-/* ========== الإشعارات ========== */
-function notify(message, type = "info") {
-  let container = document.getElementById("notification-container");
-  if (!container) {
-    container = document.createElement("div");
-    container.id = "notification-container";
-    document.body.appendChild(container);
-  }
-
-  const div = document.createElement("div");
-  div.className = `notification ${type}`;
-  div.innerHTML = `<i class="fa-solid fa-bell"></i> ${message}`;
-
-  container.appendChild(div);
-
-  setTimeout(() => {
-    div.classList.add("fade-out");
-    div.remove();
-  }, 2000);
+/* إشعارات */
+function notify(msg,type="info"){
+  let c=document.getElementById("notification-container");
+  if(!c){c=document.createElement("div");c.id="notification-container";document.body.appendChild(c);}
+  const d=document.createElement("div");
+  d.className=`notification ${type}`;
+  d.innerHTML=msg;
+  c.appendChild(d);
+  setTimeout(()=>d.remove(),2000);
 }
 
-/* ========== الطباعة والتصدير ========== */
-function printQuestions() {
-  window.print();
-}
-function exportToTxt() {
-  const content = questions.map(q => q.text).join("\n");
-  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "quiz.txt";
+/* تصدير */
+function printQuestions(){ window.print(); }
+function exportToTxt(){
+  const content = questions.map(q=>q.text).join("\n");
+  const blob = new Blob([content],{type:"text/plain"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download="quiz.txt";
   link.click();
 }
+
+/* بدء */
+renderQuestion();
