@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عِلْمُ مُصْطَلَحِ الْحَدِيثِ</title>
+
+  <link rel="icon" href="img/icon12-removebg-preview.png">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=KFGQPC+Uthman+Taha+Naskh:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="main-container" id="main-container">
+
+    <!-- رأس الصفحة -->
+    <header class="main-header">
+      <h1>عِلْمُ مُصْطَلَحِ الْحَدِيثِ</h1> 
+    </header>
+
+    <!-- الساعة -->
+    <div class="main-clock-container" id="desktop-clock">
+      <i class="fa-solid fa-calendar-alt"></i>
+      <span id="desktop-clock-display"></span>
+    </div>
+
+    <!-- إعدادات البداية -->
+    <section class="quiz-setup" id="quiz-setup">
+      <div class="hadith-display" id="hadith-display-start"></div>
+      <div class="settings-grid" id="main-setup-grid">
+        <button class="settings-main-btn" data-action="open-modal" data-modal-id="scientific-library-modal">
+          <i class="fa-solid fa-book-atlas"></i>
+          <span>الْمَكْتَبَةُ الْعِلْمِيَّةُ</span>
+        </button>
+        <button class="settings-main-btn" data-action="open-modal" data-modal-id="quiz-setup-modal">
+          <i class="fa-solid fa-sliders"></i>
+          <span>تَهْيِئَةُ الِاخْتِبَارِ</span>
+        </button>
+        <button class="settings-main-btn" data-action="open-modal" data-modal-id="export-modal">
+          <i class="fa-solid fa-share-square"></i>
+          <span>التَّصْدِيرُ</span>
+        </button>
+      </div>
+      <button class="main-setup-btn" data-action="open-modal" data-modal-id="settings-modal">
+        <i class="fa-solid fa-cog"></i>
+        <span>الإعدادات</span>
+      </button>
+    </section>
+
+    <!-- حاوية الأسئلة -->
+    <main id="quiz-container"></main>
+
+    <!-- المودالات (النوافذ المنبثقة) -->
+    <div id="modals-container"></div>
+
+  </div>
+
+    <!-- الفوتر -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        
+        <!-- شعار الموقع -->
+        <div class="footer-logo">
+          <img src="img/icon12-removebg-preview.png" alt="Logo">
+          <h2>عِلْمُ مُصْطَلَحِ الْحَدِيثِ</h2>
+        </div>
+
+        <!-- نص الحقوق -->
+        <p>© جميع الحقوق محفوظة لأبو حذيفة أكرم الشريف</p>
+
+        <!-- روابط -->
+        <div class="footer-links">
+          <a href="#"><i class="fa-solid fa-house"></i> الرئيسية</a>
+          <a href="#"><i class="fa-solid fa-book"></i> المكتبة</a>
+          <a href="#"><i class="fa-solid fa-envelope"></i> تواصل معنا</a>
+        </div>
+      </div>
+    </footer>
+  
+  <!-- JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>
